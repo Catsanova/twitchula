@@ -1,10 +1,10 @@
 #!/bin/sh
 # Runs chatlog on a busy channel, cuts the connection for a minute, and saves the output.
-# NOT USABLE until step 2: chatlog is a placeholder, and everything after that check is untested.
+# NOT USABLE until step 3: chatlog is a placeholder, and everything after that check is untested.
 set -eu
 channel=${1:?usage: verify-live.sh CHANNEL}
 if grep -q PLACEHOLDER apps/chatlog/main.blood; then
-    echo "verify-live: chatlog is still a placeholder (step 2 is not built)" >&2
+    echo "verify-live: chatlog is still a placeholder (step 3 is not built)" >&2
     exit 1
 fi
 out=.blood/verify-live.txt

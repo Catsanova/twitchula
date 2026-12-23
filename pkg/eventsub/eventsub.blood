@@ -1,0 +1,7 @@
+/// PLACEHOLDER. This package is step 3 of docs/architecture.md; replace this file then.
+namespace twitch.eventsub
+
+/// Names the layer, so the gate has something to check.
+pub fn placeholder() -> str {
+    "twitch.eventsub over ${twitch.helix.placeholder()}"
+}
