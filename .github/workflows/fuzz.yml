@@ -14,5 +14,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: anomalyco/blood/.github/actions/setup-blood@2d107f137191b2c89b36998034017627a48fbf34 # v0.0.19
+      - run: blood pkg fetch
       # Only a placeholder target exists until step 1 adds the parser.
       - run: blood test --engine vm --tag fuzz --fuzz 300s
