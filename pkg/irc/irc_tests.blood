@@ -11,3 +11,7 @@ test "irc placeholder fuzz" (seed: u64, mut t: std.Tape) {
     assert n == n
     assert !placeholder().is_empty()
 }
+
+test "leak reaches chat" {
+    assert !leak().is_empty()
+}

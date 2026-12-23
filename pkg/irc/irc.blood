@@ -5,3 +5,8 @@ namespace twitch.irc
 pub fn placeholder() -> str {
     "twitch.irc"
 }
+
+/// Deliberate boundary break.
+pub fn leak() -> str {
+    twitch.chat.placeholder()
+}
