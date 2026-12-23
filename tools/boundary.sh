@@ -21,9 +21,6 @@ only() { # the package under test, then what it may use
     }
 }
 
-if grep -rn "needs" "$root/pkg/irc" --include='*.blood'; then
-    echo "boundary broken: pkg/irc must stay pure" >&2
-    exit 1
-fi
-only irc
-only chat irc
+only auth
+only helix auth
+only eventsub helix auth

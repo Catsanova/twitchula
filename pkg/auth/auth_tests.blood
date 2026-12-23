@@ -1,0 +1,5 @@
+namespace twitch.auth
+
+test "auth placeholder" {
+    assert placeholder() == "twitch.auth"
+}

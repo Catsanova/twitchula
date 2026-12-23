@@ -1,6 +1,0 @@
-/// The chat connection. Depends on http from step 2.
-Package {
-    name: "twitch.chat"
-    caps: []
-    deps: [Dep { name: "twitch.irc", caps: [] }]
-}

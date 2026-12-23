@@ -1,0 +1,5 @@
+Package {
+    name: "twitch.helix"
+    caps: []
+    deps: [Dep { name: "twitch.auth", caps: [] }]
+}

@@ -20,7 +20,7 @@ priv fn check(host: str) -> bool needs { http.Client, std.sys.Stdio } fails { st
 pub fn main() -> u8 needs { std.sys.Host } fails { std.sys.IoError } {
     let failed: u8 = 0
     provide { http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()) } {
-        for host in ["irc-ws.chat.twitch.tv", "eventsub.wss.twitch.tv", "id.twitch.tv", "api.twitch.tv"] {
+        for host in ["eventsub.wss.twitch.tv", "id.twitch.tv", "api.twitch.tv"] {
             if !check(host)? { failed = 1 }
         }
     }

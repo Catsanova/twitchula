@@ -1,0 +1,5 @@
+Package {
+    name: "twitch.eventsub"
+    caps: []
+    deps: [Dep { name: "twitch.helix", caps: [] }]
+}

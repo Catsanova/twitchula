@@ -1,0 +1,5 @@
+namespace twitch.helix
+
+test "helix placeholder" {
+    assert placeholder() == "twitch.helix over twitch.auth"
+}

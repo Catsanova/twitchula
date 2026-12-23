@@ -1,0 +1,13 @@
+namespace twitch.eventsub
+
+test "eventsub placeholder" {
+    assert placeholder() == "twitch.eventsub over twitch.helix over twitch.auth"
+}
+
+// PLACEHOLDER. Gives the nightly fuzz job a target until event decoding exists. It proves nothing.
+@tag("fuzz")
+test "eventsub placeholder fuzz" (seed: u64, mut t: std.Tape) {
+    let n = t.draw<u64>()
+    assert n == n
+    assert !placeholder().is_empty()
+}
