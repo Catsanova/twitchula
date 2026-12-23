@@ -1,0 +1,5 @@
+namespace twitch.chat
+
+test "chat placeholder" {
+    assert placeholder() == "twitch.chat over twitch.irc"
+}

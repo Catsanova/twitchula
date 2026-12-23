@@ -1,0 +1,5 @@
+/// The Twitch IRC parser. Pure: no dependencies and no host access.
+Package {
+    name: "twitch.irc"
+    caps: []
+}

@@ -1,0 +1,28 @@
+/// Step 0 of docs/architecture.md: can Blood reach each Twitch host over TLS 1.3?
+/// Throwaway. Blood's client only speaks TLS 1.3 and checks the certificate, so any HTTP
+/// status, even 400 or 404, means the handshake finished.
+namespace tlscheck
+
+priv fn check(host: str) -> bool needs { http.Client, std.sys.Stdio } fails { std.sys.IoError } {
+    let line = try {
+        let resp = http.Client.execute(http.ClientRequest.get("https://${host}/"))?
+        "PASS ${host}: TLS 1.3 handshake done, HTTP status ${resp.status}\n"
+    } catch {
+        err => match err {
+            http.ClientError.Response { status, .. } => "PASS ${host}: TLS 1.3 handshake done, HTTP status ${status}\n",
+            http.ClientError.Request { kind, .. } => "FAIL ${host}: ${kind}\n",
+        },
+    }
+    std.sys.Stdio.write_out(line)?
+    line.starts_with("PASS")
+}
+
+pub fn main() -> u8 needs { std.sys.Host } fails { std.sys.IoError } {
+    let failed: u8 = 0
+    provide { http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()) } {
+        for host in ["irc-ws.chat.twitch.tv", "eventsub.wss.twitch.tv", "id.twitch.tv", "api.twitch.tv"] {
+            if !check(host)? { failed = 1 }
+        }
+    }
+    failed
+}

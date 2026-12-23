@@ -1,0 +1,7 @@
+/// PLACEHOLDER. The parser is step 1 of docs/architecture.md; replace this file then.
+namespace twitch.irc
+
+/// Names the layer, so the gate has something to check.
+pub fn placeholder() -> str {
+    "twitch.irc"
+}

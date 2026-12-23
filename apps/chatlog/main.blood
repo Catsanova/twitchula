@@ -1,0 +1,6 @@
+/// PLACEHOLDER. Printing a channel's chat is step 2 of docs/architecture.md.
+namespace chatlog
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("chatlog: not implemented yet (${twitch.chat.placeholder()})\n")?
+}

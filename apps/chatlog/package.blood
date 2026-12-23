@@ -1,0 +1,5 @@
+Package {
+    name: "chatlog"
+    entry: "chatlog.main"
+    deps: [Dep { name: "twitch.chat", caps: [] }]
+}

@@ -1,0 +1,7 @@
+/// PLACEHOLDER. The connection is step 2 of docs/architecture.md; replace this file then.
+namespace twitch.chat
+
+/// Names the layers, so the gate has a real cross-package call to check.
+pub fn placeholder() -> str {
+    "twitch.chat over ${twitch.irc.placeholder()}"
+}
